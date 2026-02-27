@@ -1,0 +1,194 @@
+%% ============================================================
+%% 石钊 · 研究生复试简历（完整两页版）
+%% ⚠️  Overleaf 编译设置：
+%%     Menu → Compiler → 选择「XeLaTeX」（不是 pdfLaTeX！）
+%%     否则中文字体和图标字体都会报错
+%% ============================================================
+\documentclass[11pt, a4paper]{article}
+
+% ---- 中文支持（XeLaTeX + ctex） ----
+\usepackage[UTF8, heading=false, fontset=fandol]{ctex}
+\usepackage[top=0.5in, bottom=0.5in, left=0.55in, right=0.55in]{geometry}
+
+% ---- 字体与排版 ----
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{amssymb}
+
+% ---- 颜色定义 ----
+\definecolor{primary}{RGB}{0, 82, 155}       % 深蓝主色
+\definecolor{accent}{RGB}{0, 120, 200}       % 链接蓝
+\definecolor{lightgray}{RGB}{100, 100, 100}  % 辅助灰
+\definecolor{ruleline}{RGB}{180, 200, 220}   % 分隔线
+
+% ---- 超链接 ----
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent,
+    pdfborder={0 0 0}
+}
+
+% ---- 页面设置 ----
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---- 节标题样式 ----
+\titleformat{\section}
+    {\large\bfseries\color{primary}}
+    {}
+    {0em}
+    {}
+    [\vspace{-0.6em}\textcolor{ruleline}{\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{0.6em}{0.3em}
+
+% ---- 自定义命令 ----
+% 项目标题行（名称 + 时间 + 技术栈）
+\newcommand{\projectheading}[3]{%
+    \textbf{#1} \hfill \textcolor{lightgray}{#2} \\[-0.2em]
+    {\small\textcolor{lightgray}{技术栈：#3}}%
+}
+
+% 要点符号
+\newcommand{\resumeitem}[1]{\item[\textcolor{primary}{\scriptsize$\blacksquare$}] #1}
+
+% 技能标签
+\newcommand{\skilltag}[1]{{\small\textcolor{primary}{\faAngleRight}~#1}}
+
+% ============================================================
+\begin{document}
+
+% ==================== 头部信息 ====================
+\begin{center}
+    {\LARGE\bfseries\color{primary} 石 \quad 钊} \\[0.4em]
+    {\small
+        \faPhone~138-xxxx-xxxx \quad
+        \faEnvelope~\href{mailto:your@email.com}{your@email.com} \quad
+        \faGlobe~\href{http://www.turinblog.cn}{turinblog.cn} \quad
+        \faGithub~\href{https://github.com/Szturin}{Szturin}
+    }
+\end{center}
+\vspace{-0.2em}
+
+{\small\centering
+\textbf{报考院校}：西安电子科技大学 \quad
+\textbf{报考专业}：新一代电子信息技术（085401） \quad
+\textbf{初试成绩}：xxx 分 \\
+}
+\vspace{0.3em}
+
+% ==================== 教育背景 ====================
+\section{\faGraduationCap \quad 教育背景}
+
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{集美大学} & 海洋信息工程学院 \,·\, 通信工程（本科） & 2024.09 -- 2026.06 \\
+\textbf{集美大学} & 海洋装备与机械工程学院 \,·\, 能源与动力工程（已转专业） & 2021.09 -- 2023.06 \\
+\end{tabularx}
+\vspace{0.2em}
+
+{\small
+\textbf{核心课程}：信号与系统、通信原理、数字图像处理、数字电路逻辑设计、模拟电路设计、微机原理、C\,语言程序设计 \\
+\textbf{英语能力}：CET-6 \quad
+\textbf{专业认证}：工信部嵌入式系统中级工程师 \quad
+\textbf{奖学金}：国家励志奖学金
+}
+
+% ==================== 专业技能 ====================
+\section{\faCogs \quad 专业技能}
+
+\vspace{0.2em}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=0pt]
+    \resumeitem{\textbf{嵌入式开发}：精通 STM32（F4/H7）、TI MSPM0，熟练使用 RT-Thread RTOS，掌握 CAN/UART/IIC/SPI 等总线协议，具备完整嵌入式系统架构设计能力}
+    \resumeitem{\textbf{控制算法}：PID（串级/位置式/增量式/积分分离/变积分）、VMC 虚拟模型控制、LQR 状态反馈、卡尔曼滤波}
+    \resumeitem{\textbf{AI 与视觉}：TensorFlow/TFLite 模型训练与边缘部署、U-Net/ResNet/YOLO、OpenCV、LLM 语义纠错}
+    \resumeitem{\textbf{编程语言}：C/C++（精通）、Python（熟练）、MATLAB \quad \textbf{工具}：Keil、CubeMX、Git、CMake}
+\end{itemize}
+
+% ==================== 竞赛获奖 ====================
+\section{\faTrophy \quad 竞赛获奖}
+
+\vspace{0.2em}
+{\small
+\begin{tabularx}{\linewidth}{@{} >{\raggedright}p{0.52\linewidth} >{\centering}p{0.16\linewidth} >{\centering}p{0.1\linewidth} >{\centering\arraybackslash}p{0.1\linewidth} @{}}
+\textbf{竞赛名称} & \textbf{奖项} & \textbf{角色} & \textbf{时间} \\[0.1em]
+\hline \\[-0.8em]
+RoboMaster 机甲大师赛 \,·\, 工程挑战赛（国家 A 类） & 国家二等奖 & 电控组长 & 2025 \\
+RoboMaster 机甲大师赛 \,·\, 联盟赛（国家 A 类） & 国家二等奖 & 电控组长 & 2025 \\
+RoboMaster 机甲大师赛 \,·\, 步兵对抗（国家 A 类） & 国家三等奖 & 电控组长 & 2025 \\
+TI 杯全国大学生电子设计竞赛（国家 A 类） & 省级一等奖 & 队长 & 2024 \\
+蓝桥杯全国大学生单片机设计竞赛 & 国三 + 省一$\times$2 & 独立参赛 & 2024 \\
+\end{tabularx}
+}
+
+% ==================== 项目经历 ====================
+\section{\faLaptopCode \quad 项目经历}
+
+% ---------- 毕业设计 ----------
+\projectheading
+    {毕业设计：融合 U-Net-ResNet 与大语言模型的草书识别方法研究}
+    {2025.09 -- 至今}
+    {TensorFlow / U-Net / ResNet50 / LLM / TFLite / PySide6}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=1pt]
+    \resumeitem{针对草书连笔粘连、形近字混淆问题，提出\textbf{三阶段多模态融合方案}：U-Net 像素级分割（IoU \textbf{89.23\%}）$\rightarrow$ ResNet50 单字分类（Top-1 \textbf{87.62\%}）$\rightarrow$ LLM 语义纠错，整体准确率达 \textbf{92.45\%}}
+    \resumeitem{构建 \textbf{68 万样本}草书数据集，设计多线程数据增强流水线（旋转/高斯模糊/弹性形变/Mixup），有效解决长尾类别不平衡问题}
+    \resumeitem{消融实验验证各模块贡献：U-Net 分割 +3.39\%，LLM 纠错 +5.11\%，三者协同再 +2.83\%}
+    \resumeitem{采用 TFLite FP16 量化将模型从 98.5\,MB 压缩至 49.3\,MB（\textbf{压缩 50\%}），准确率仅降 0.17\%，部署至 Jetson Nano 实现 \textbf{22\,fps}、RDK X5 实现 \textbf{31\,fps} 实时推理}
+    \resumeitem{基于 PySide6 开发图形化识别系统，集成数据标注、模型训练、推理识别、部署导出完整流程}
+\end{itemize}
+\vspace{0.4em}
+
+% ---------- RoboMaster ----------
+\projectheading
+    {全国大学生机器人大赛 RoboMaster（国家 A 类）\textnormal{~|~电控/嵌入式组长~|~国二$\times$2\, 国三}}
+    {2024.10 -- 2026.03}
+    {STM32F427/H7 / RT-Thread / CAN / PID / VMC+LQR}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=1pt]
+    \resumeitem{自主设计 \textbf{Control\_BaseLib} 嵌入式控制框架，采用 \textbf{BSP-APP-TASK 三层架构}，\textbf{11 个 RT-Thread 线程}协同调度，电机控制周期稳定 \textbf{1\,ms}，底盘/云台控制周期 5\,ms}
+    \resumeitem{BSP 层：设计\textbf{注册-回调}统一接入机制，CAN 设备填写配置结构体即可挂载（最多 16 路），上层零改动；串口封装阻塞/中断/DMA 三模式}
+    \resumeitem{APP 层：实现\textbf{发布/订阅消息队列}（借鉴 ROS Topic），替代全局变量，解决多传感器高频数据流的线程安全与模块解耦问题}
+    \resumeitem{APP 层：设计 \textbf{Daemon 守护机制}——独立监控每个外设在线状态（可配超时），单点故障触发回调自动降级，不扩散至全系统}
+    \resumeitem{TASK 层：四轮麦克纳姆轮底盘（自由/小陀螺/跟随云台/零力矩四模式切换）、双轴云台串级 PID + 前馈补偿、摩擦轮 + 拨弹发射 + 裁判系统热量管理}
+    \resumeitem{研究\textbf{轮腿机器人平衡控制}：VMC 虚拟模型控制（五连杆正运动学 $\rightarrow$ 雅可比转置力映射）+ LQR 倒立摆全状态反馈 + \textbf{前馈力矩解耦}，实现双足站立平衡}
+    \resumeitem{编写 \textbf{36 份 API 文档}及模块使用说明，新队员上手时间从两周缩短至三天}
+\end{itemize}
+\vspace{0.4em}
+
+% ---------- TI杯电赛 ----------
+\projectheading
+    {TI 杯全国大学生电子设计竞赛 \,·\, 自动行驶小车\textnormal{~|~队长~|~省一}}
+    {2024.07}
+    {TI MSPM0G3507 / PID / JY901S 陀螺仪 / 灰度传感器阵列 / TB6612}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=1pt]
+    \resumeitem{设计 BSP-APP-TASK 裸机架构，基于 DWT 硬件计时器实现多周期任务调度器，四天限时完成全系统开发}
+    \resumeitem{\textbf{自适应弯道减速}：8 路灰度阵列实时计算路径弯曲度，动态缩放目标速度，实现直道全速、弯道自稳}
+    \resumeitem{\textbf{状态机导航}：赛道分段建模，传感器事件驱动状态切换，配合 JY901S 陀螺仪偏航修正实现长距离精准导航}
+\end{itemize}
+\vspace{0.4em}
+
+% ---------- 蓝桥杯 ----------
+\textbf{蓝桥杯全国大学生单片机设计竞赛} \hfill \textcolor{lightgray}{独立参赛~|~国家三等奖 + 省级一等奖$\times$2~|~2024}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=1pt]
+    \resumeitem{基于 STC15/CT107D 平台，设计可复用的模块化外设驱动模板，限时 4 小时完成全外设综合系统设计}
+\end{itemize}
+
+% ==================== 补充信息 ====================
+\section{\faInfoCircle \quad 补充信息}
+
+\vspace{0.2em}
+{\small
+\skilltag{技术博客：\href{http://www.turinblog.cn}{turinblog.cn}（69 篇技术文章，涵盖嵌入式/AI/算法/竞赛等方向）} \\[0.2em]
+\skilltag{GitHub：\href{https://github.com/Szturin}{github.com/Szturin}（RoboMaster 电控框架、毕设系统等开源项目）} \\[0.2em]
+\skilltag{技术文档：为 RM 电控框架编写 36 份 API 文档及模块使用说明，注重知识沉淀与团队传承}
+}
+
+\end{document}

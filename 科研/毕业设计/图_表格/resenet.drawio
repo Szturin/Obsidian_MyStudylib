@@ -1,0 +1,77 @@
+<mxfile host="65bd71144e" scale="2" border="0">
+    <diagram id="YvIdig0sySGauBmU53uE" name="第 1 页">
+        <mxGraphModel dx="1423" dy="977" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="l3_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="100" width="1000" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="l3_label" value="交互层 (Interaction Layer)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#1A237E;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="110" width="300" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui" value="PySide6 图形用户界面&lt;br&gt;(本地导入 / 实时渲染 / 文本输出)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1976D2;strokeColor=#0D47A1;fontSize=15;fontStyle=1;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="145" width="500" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="l2_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="280" width="1000" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="l2_label" value="算法层 (Algorithm Layer)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#1A237E;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="290" width="300" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="unet" value="U-Net 分割模块&lt;br&gt;(连笔语义分割)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1976D2;fontSize=14;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="150" y="340" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="resnet" value="ResNet50 分类模块&lt;br&gt;(单字特征提取)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1976D2;fontSize=14;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="490" y="340" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="llm" value="LLM 纠错模块&lt;br&gt;(上下文语义分析)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1976D2;fontSize=14;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="830" y="340" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" value="核心接口 API: load_model(), predict_mask(), classify_char(), correct_text()" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=2;fontColor=#333333;" vertex="1" parent="1">
+                    <mxGeometry x="250" y="440" width="700" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="530" width="1000" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1_label" value="数据层 (Data Layer)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#1A237E;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="540" width="300" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="data_io" value="数据读取与预处理&lt;br&gt;(OpenCV, Pillow)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1A237E;strokeColor=#000051;fontSize=14;fontStyle=1;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="200" y="580" width="240" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="augment" value="多线程增强流水线&lt;br&gt;(Mixup, 弹性形变)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1A237E;strokeColor=#000051;fontSize=14;fontStyle=1;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="480" y="580" width="240" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="logs" value="训练日志与模型存储&lt;br&gt;(TensorBoard, .h5, .tflite)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1A237E;strokeColor=#000051;fontSize=14;fontStyle=1;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="760" y="580" width="240" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" edge="1" parent="1" source="data_io" target="unet">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" style="strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" edge="1" parent="1" source="unet" target="resnet">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" style="strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" edge="1" parent="1" source="resnet" target="llm">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" style="strokeWidth=2;strokeColor=#333333;endArrow=classic;endFill=1;curved=1;" edge="1" parent="1" source="llm" target="gui">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="940" y="250" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="940" y="280"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" style="strokeWidth=2;strokeColor=#333333;endArrow=classic;endFill=1;curved=1;" edge="1" parent="1" source="gui" target="data_io">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="260" y="550" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="260" y="250"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>草书识别系统架构图 - 集美大学毕业设计</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; background-color: #f8f9fa; }
+        .container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 50px; border: 1px solid #e1e4e8; }
+        h2 { color: #2c3e50; margin-bottom: 20px; font-weight: 600; }
+        .hint { margin-top: 20px; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>草书识别系统多模态架构流程 (U-Net + ResNet + LLM)</h2>
+        <div class="mermaid">
+graph TD
+    %% 全局样式定义
+    classDef data fill:#f9f9f9,stroke:#333,stroke-width:2px;
+    classDef cv fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef nlp fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef output fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+
+    %% 流程步骤
+    Input[原始草书信号/图像] --> Pre[预处理: 去噪/归一化]
+    
+    subgraph CV_Module ["视觉模块 (Visual Feature Extraction)"]
+        Pre --> UNet(U-Net: 像素级语义分割)
+        UNet --> ROI{单字 ROI 提取}
+        ROI --> ResNet(ResNet50: 深度特征分类)
+    end
+
+    subgraph NLP_Module ["语言模块 (Semantic Correction)"]
+        ResNet --> Seq[初级文本序列 & 置信度]
+        Seq --> LLM(LLM: 上下文语义推理机)
+    end
+
+    LLM --> Out[最终识别文本]
+    Out --> Eval[实验评估 / 边缘端部署]
+
+    %% 样式应用
+    class Input,Pre data;
+    class UNet,ROI,ResNet cv;
+    class Seq,LLM nlp;
+    class Out,Eval output;
+graph
+        </div>
+    </div>
+    <div class="hint">提示：你可以直接右键网页打印为 PDF，或者使用截图工具将其放入论文中。</div>
+
+    <script>
+        // 初始化 Mermaid，配置为顶刊偏爱的简洁风格
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                'primaryColor': '#ffffff',
+                'primaryTextColor': '#333',
+                'lineColor': '#666',
+                'fontSize': '16px',
+                'fontFamily': 'arial'
+            }
+        });
+    </script>
+</body>
+</html>

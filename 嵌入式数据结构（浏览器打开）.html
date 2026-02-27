@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嵌入式数据结构可视化演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card-title {
+            font-size: 1.8em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .card-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .visualization {
+            min-height: 200px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow-x: auto;
+            border: 2px solid #e0e0e0;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9em;
+            width: 100px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .node {
+            display: inline-flex;
+            align-items: center;
+            margin: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .node-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .arrow {
+            margin: 0 10px;
+            color: #667eea;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .stack-container {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stack-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .queue-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .circular-buffer {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+        }
+
+        .buffer-slot {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .buffer-slot.filled {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .buffer-slot.head {
+            border-color: #28a745;
+            border-width: 4px;
+        }
+
+        .buffer-slot.tail {
+            border-color: #dc3545;
+            border-width: 4px;
+        }
+
+        .heap-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .heap-level {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .heap-node {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .info-panel {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-panel h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .info-panel ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .status {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #ffc107;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .pointer-label {
+            font-size: 0.8em;
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .memory-block {
+            display: inline-block;
+            background: #e9ecef;
+            border: 2px solid #667eea;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .memory-block.allocated {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .memory-block.free {
+            background: #28a745;
+            color: white;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .code-example .keyword {
+            color: #ff79c6;
+        }
+
+        .code-example .type {
+            color: #8be9fd;
+        }
+
+        .code-example .function {
+            color: #50fa7b;
+        }
+
+        .code-example .comment {
+            color: #6272a4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 嵌入式系统数据结构可视化演示</h1>
+
+        <!-- 链表卡片 -->
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🔗 单向链表 (Linked List)</div>
+                </div>
+                <div class="card-description">
+                    单向链表是嵌入式系统中最常用的动态数据结构，每个节点包含数据和指向下一个节点的指针。适用于频繁插入删除的场景，如任务队列、事件链表等。
+                </div>
+                <div class="controls">
+                    <input type="number" id="linkedListInput" placeholder="值" value="0">
+                    <button onclick="linkedListAdd()">尾部添加</button>
+                    <button onclick="linkedListAddFront()">头部添加</button>
+                    <button onclick="linkedListRemove()">删除头节点</button>
+                    <button onclick="linkedListClear()">清空</button>
+                </div>
+                <div class="visualization" id="linkedListViz">
+                    <div style="color: #999; text-align: center;">链表为空</div>
+                </div>
+                <div class="status" id="linkedListStatus">节点数量: 0</div>
+                <div class="info-panel">
+                    <h3>⚙️ 特性</h3>
+                    <ul>
+                        <li>动态分配，内存利用率高</li>
+                        <li>O(1) 时间复杂度插入/删除（已知位置）</li>
+                        <li>顺序访问，O(n) 查找时间</li>
+                        <li>适合实时操作系统(RTOS)的任务管理</li>
+                    </ul>
+                </div>
+                <div class="code-example">
+<span class="comment">// 嵌入式C语言链表节点定义</span>
+<span class="keyword">typedef struct</span> <span class="type">Node</span> {
+    <span class="type">int</span> data;
+    <span class="keyword">struct</span> <span class="type">Node</span>* next;
+} <span class="type">Node_t</span>;
+
+<span class="comment">// 添加节点到链表</span>
+<span class="type">void</span> <span class="function">list_append</span>(<span class="type">Node_t</span>** head, <span class="type">int</span> data) {
+    <span class="type">Node_t</span>* new_node = malloc(<span class="keyword">sizeof</span>(<span class="type">Node_t</span>));
+    new_node->data = data;
+    new_node->next = NULL;
+}
+                </div>
+            </div>
+
+            <!-- 队列卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 队列 (Queue - FIFO)</div>
+                </div>
+                <div class="card-description">
+                    队列遵循先进先出(FIFO)原则，在嵌入式系统中广泛应用于消息传递、中断处理、串口缓冲等场景。FreeRTOS等RTOS都内置了队列机制。
+                </div>
+                <div class="controls">
+                    <input type="number" id="queueInput" placeholder="值" value="0">
+                    <button onclick="queueEnqueue()">入队 (Enqueue)</button>
+                    <button onclick="queueDequeue()">出队 (Dequeue)</button>
+                    <button onclick="queueClear()">清空</button>
+                </div>
+                <div class="visualization" id="queueViz">
+                    <div style="color: #999; text-align: center;">队列为空</div>
+                </div>
+                <div class="status" id="queueStatus">队列长度: 0 | 队首: - | 队尾: -</div>
+                <div class="info-panel">
+                    <h3>⚙️ 特性</h3>
+                    <ul>
+                        <li>FIFO - 先进先出原则</li>
+                        <li>适合消息传递和缓冲管理</li>
+                        <li>可用数组或链表实现</li>
+                        <li>FreeRTOS xQueue API 核心机制</li>
+                    </ul>
+                </div>
+                <div class="code-example">
+<span class="comment">// FreeRTOS队列使用示例</span>
+<span class="type">QueueHandle_t</span> xQueue;
+
+<span class="comment">// 创建队列（可容纳10个int）</span>
+xQueue = <span class="function">xQueueCreate</span>(10, <span class="keyword">sizeof</span>(<span class="type">int</span>));
+
+<span class="comment">// 发送数据到队列</span>
+<span class="type">int</span> data = 100;
+<span class="function">xQueueSend</span>(xQueue, &data, portMAX_DELAY);
+
+<span class="comment">// 从队列接收数据</span>
+<span class="type">int</span> received;
+<span class="function">xQueueReceive</span>(xQueue, &received, portMAX_DELAY);
+                </div>
+            </div>
+        </div>
+
+        <!-- 环形缓冲区卡片 -->
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🔄 环形缓冲区 (Ring Buffer)</div>
+                </div>
+                <div class="card-description">
+                    环形缓冲区是嵌入式系统中最高效的缓冲结构，使用固定大小的数组实现循环读写。广泛应用于UART通信、DMA传输、音频流处理等场景。
+                </div>
+                <div class="controls">
+                    <input type="text" id="ringBufferInput" placeholder="字符" maxlength="1" value="A">
+                    <button onclick="ringBufferWrite()">写入</button>
+                    <button onclick="ringBufferRead()">读取</button>
+                    <button onclick="ringBufferClear()">清空</button>
+                </div>
+                <div class="visualization">
+                    <div class="circular-buffer" id="ringBufferViz"></div>
+                </div>
+                <div class="status" id="ringBufferStatus">
+                    已用: 0/8 | Head: 0 | Tail: 0
+                </div>
+                <div class="info-panel">
+                    <h3>⚙️ 特性</h3>
+                    <ul>
+                        <li>固定大小，无需动态分配</li>
+                        <li>O(1) 读写操作</li>
+                        <li>自动覆盖旧数据（可选）</li>
+                        <li>非常适合中断环境和DMA</li>
+                        <li>无内存碎片问题</li>
+                    </ul>
+                </div>
+                <div class="code-example">
+<span class="comment">// 环形缓冲区结构定义</span>
+<span class="keyword">typedef struct</span> {
+    <span class="type">uint8_t</span> buffer[BUFFER_SIZE];
+    <span class="type">volatile uint16_t</span> head;
+    <span class="type">volatile uint16_t</span> tail;
+    <span class="type">volatile uint16_t</span> count;
+} <span class="type">RingBuffer_t</span>;
+
+<span class="comment">// 写入数据</span>
+<span class="type">bool</span> <span class="function">RingBuffer_Write</span>(<span class="type">RingBuffer_t</span>* rb, <span class="type">uint8_t</span> data) {
+    <span class="keyword">if</span>(rb->count >= BUFFER_SIZE) <span class="keyword">return false</span>;
+    rb->buffer[rb->head] = data;
+    rb->head = (rb->head + 1) % BUFFER_SIZE;
+    rb->count++;
+    <span class="keyword">return true</span>;
+}
+                </div>
+            </div>
+
+            <!-- 栈卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📚 栈 (Stack - LIFO)</div>
+                </div>
+                <div class="card-description">
+                    栈遵循后进先出(LIFO)原则，在嵌入式系统中用于函数调用、中断嵌套、表达式求值等。每个任务都有独立的栈空间，栈溢出是常见的嵌入式系统错误。
+                </div>
+                <div class="controls">
+                    <input type="number" id="stackInput" placeholder="值" value="0">
+                    <button onclick="stackPush()">压栈 (Push)</button>
+                    <button onclick="stackPop()">出栈 (Pop)</button>
+                    <button onclick="stackClear()">清空</button>
+                </div>
+                <div class="visualization">
+                    <div class="stack-container" id="stackViz">
+                        <div style="color: #999; text-align: center; width: 200px;">栈为空</div>
+                    </div>
+                </div>
+                <div class="status" id="stackStatus">栈深度: 0 | 栈顶: -</div>
+                <div class="info-panel">
+                    <h3>⚙️ 特性</h3>
+                    <ul>
+                        <li>LIFO - 后进先出原则</li>
+                        <li>函数调用和返回地址保存</li>
+                        <li>中断上下文保存</li>
+                        <li>栈大小需要预先定义（防止溢出）</li>
+                        <li>通常向下增长（高地址→低地址）</li>
+                    </ul>
+                </div>
+                <div class="code-example">
+<span class="comment">// 栈结构定义</span>
+<span class="keyword">#define</span> STACK_SIZE 100
+<span class="keyword">typedef struct</span> {
+    <span class="type">int</span> data[STACK_SIZE];
+    <span class="type">int</span> top;
+} <span class="type">Stack_t</span>;
+
+<span class="comment">// 压栈操作</span>
+<span class="type">bool</span> <span class="function">Stack_Push</span>(<span class="type">Stack_t</span>* stack, <span class="type">int</span> value) {
+    <span class="keyword">if</span>(stack->top >= STACK_SIZE - 1) {
+        <span class="keyword">return false</span>; <span class="comment">// 栈溢出</span>
+    }
+    stack->data[++stack->top] = value;
+    <span class="keyword">return true</span>;
+}
+                </div>
+            </div>
+        </div>
+
+        <!-- 堆内存管理卡片 -->
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🗄️ 堆内存管理 (Heap Memory)</div>
+                </div>
+                <div class="card-description">
+                    堆是用于动态内存分配的区域。嵌入式系统的堆管理需要特别注意内存碎片和分配失败。FreeRTOS提供了多种堆管理方案（heap_1到heap_5）。
+                </div>
+                <div class="controls">
+                    <input type="number" id="heapSize" placeholder="大小(字节)" value="32" min="8" max="128">
+                    <button onclick="heapAllocate()">分配内存</button>
+                    <button onclick="heapFree()">释放最后</button>
+                    <button onclick="heapClear()">释放全部</button>
+                </div>
+                <div class="visualization" id="heapViz">
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                        <div class="memory-block free">空闲: 1024 bytes</div>
+                    </div>
+                </div>
+                <div class="status" id="heapStatus">
+                    总内存: 1024 bytes | 已分配: 0 bytes | 空闲: 1024 bytes | 碎片: 0
+                </div>
+                <div class="info-panel">
+                    <h3>⚙️ 特性</h3>
+                    <ul>
+                        <li>动态内存分配 malloc/free</li>
+                        <li>需要注意内存碎片化</li>
+                        <li>分配失败需要错误处理</li>
+                        <li>FreeRTOS提供 pvPortMalloc/vPortFree</li>
+                        <li>建议使用内存池减少碎片</li>
+                    </ul>
+                </div>
+                <div class="code-example">
+<span class="comment">// FreeRTOS堆内存分配</span>
+<span class="type">void</span>* <span class="function">pvPortMalloc</span>(<span class="type">size_t</span> xWantedSize);
+<span class="type">void</span> <span class="function">vPortFree</span>(<span class="type">void</span>* pv);
+
+<span class="comment">// 使用示例</span>
+<span class="type">uint8_t</span>* buffer = <span class="function">pvPortMalloc</span>(100);
+<span class="keyword">if</span>(buffer != NULL) {
+    <span class="comment">// 使用buffer</span>
+    <span class="function">memset</span>(buffer, 0, 100);
+    <span class="comment">// 使用完毕释放</span>
+    <span class="function">vPortFree</span>(buffer);
+}
+
+<span class="comment">// 获取剩余堆大小</span>
+<span class="type">size_t</span> freeHeap = <span class="function">xPortGetFreeHeapSize</span>();
+                </div>
+            </div>
+
+            <!-- 最小堆卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🌲 最小堆 (Min Heap - 优先队列)</div>
+                </div>
+                <div class="card-description">
+                    最小堆是一种完全二叉树，父节点总是小于子节点。在嵌入式系统中用于任务调度、定时器管理、优先级队列等场景。
+                </div>
+                <div class="controls">
+                    <input type="number" id="heapTreeInput" placeholder="优先级" value="0">
+                    <button onclick="minHeapInsert()">插入</button>
+                    <button onclick="minHeapExtract()">提取最小值</button>
+                    <button onclick="minHeapClear()">清空</button>
+                </div>
+                <div class="visualization">
+                    <div class="heap-container" id="heapTreeViz">
+                        <div style="color: #999; text-align: center;">堆为空</div>
+                    </div>
+                </div>
+                <div class="status" id="heapTreeStatus">节点数: 0 | 最小值: -</div>
+                <div class="info-panel">
+                    <h3>⚙️ 特性</h3>
+                    <ul>
+                        <li>完全二叉树结构</li>
+                        <li>O(log n) 插入和删除</li>
+                        <li>O(1) 获取最小值</li>
+                        <li>适合优先级调度</li>
+                        <li>可用数组实现，节省指针空间</li>
+                    </ul>
+                </div>
+                <div class="code-example">
+<span class="comment">// 最小堆数组实现</span>
+<span class="keyword">typedef struct</span> {
+    <span class="type">int</span> data[MAX_HEAP_SIZE];
+    <span class="type">int</span> size;
+} <span class="type">MinHeap_t</span>;
+
+<span class="comment">// 插入元素</span>
+<span class="type">void</span> <span class="function">MinHeap_Insert</span>(<span class="type">MinHeap_t</span>* heap, <span class="type">int</span> value) {
+    heap->data[heap->size] = value;
+    <span class="type">int</span> i = heap->size++;
+    <span class="comment">// 上浮操作</span>
+    <span class="keyword">while</span>(i > 0 && heap->data[i] < heap->data[(i-1)/2]) {
+        <span class="comment">// 与父节点交换</span>
+        <span class="type">int</span> temp = heap->data[i];
+        heap->data[i] = heap->data[(i-1)/2];
+        heap->data[(i-1)/2] = temp;
+        i = (i-1)/2;
+    }
+}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============= 链表实现 =============
+        let linkedList = [];
+
+        function linkedListAdd() {
+            const value = parseInt(document.getElementById('linkedListInput').value) || 0;
+            linkedList.push(value);
+            renderLinkedList();
+        }
+
+        function linkedListAddFront() {
+            const value = parseInt(document.getElementById('linkedListInput').value) || 0;
+            linkedList.unshift(value);
+            renderLinkedList();
+        }
+
+        function linkedListRemove() {
+            if (linkedList.length > 0) {
+                linkedList.shift();
+                renderLinkedList();
+            }
+        }
+
+        function linkedListClear() {
+            linkedList = [];
+            renderLinkedList();
+        }
+
+        function renderLinkedList() {
+            const viz = document.getElementById('linkedListViz');
+            const status = document.getElementById('linkedListStatus');
+
+            if (linkedList.length === 0) {
+                viz.innerHTML = '<div style="color: #999; text-align: center;">链表为空</div>';
+                status.textContent = '节点数量: 0';
+                return;
+            }
+
+            let html = '<div style="display: flex; align-items: center; flex-wrap: wrap;">';
+            html += '<div style="color: #28a745; font-weight: bold; margin-right: 10px;">HEAD →</div>';
+
+            linkedList.forEach((value, index) => {
+                html += `<div class="node">
+                    <div class="node-box">${value}</div>
+                    ${index < linkedList.length - 1 ? '<div class="arrow">→</div>' : ''}
+                </div>`;
+            });
+
+            html += '<div style="color: #dc3545; font-weight: bold; margin-left: 10px;">→ NULL</div>';
+            html += '</div>';
+
+            viz.innerHTML = html;
+            status.textContent = `节点数量: ${linkedList.length}`;
+        }
+
+        // ============= 队列实现 =============
+        let queue = [];
+
+        function queueEnqueue() {
+            const value = parseInt(document.getElementById('queueInput').value) || 0;
+            queue.push(value);
+            renderQueue();
+        }
+
+        function queueDequeue() {
+            if (queue.length > 0) {
+                queue.shift();
+                renderQueue();
+            }
+        }
+
+        function queueClear() {
+            queue = [];
+            renderQueue();
+        }
+
+        function renderQueue() {
+            const viz = document.getElementById('queueViz');
+            const status = document.getElementById('queueStatus');
+
+            if (queue.length === 0) {
+                viz.innerHTML = '<div style="color: #999; text-align: center;">队列为空</div>';
+                status.textContent = '队列长度: 0 | 队首: - | 队尾: -';
+                return;
+            }
+
+            let html = '<div class="queue-container">';
+            html += '<div><div style="color: #28a745; font-weight: bold;">队首 (Front)</div><div style="font-size: 2em;">↓</div></div>';
+
+            queue.forEach((value, index) => {
+                html += `<div class="node">
+                    <div class="node-box">${value}</div>
+                    ${index < queue.length - 1 ? '<div class="arrow">→</div>' : ''}
+                </div>`;
+            });
+
+            html += '<div><div style="font-size: 2em;">↓</div><div style="color: #dc3545; font-weight: bold;">队尾 (Rear)</div></div>';
+            html += '</div>';
+
+            viz.innerHTML = html;
+            status.textContent = `队列长度: ${queue.length} | 队首: ${queue[0]} | 队尾: ${queue[queue.length - 1]}`;
+        }
+
+        // ============= 环形缓冲区实现 =============
+        const RING_BUFFER_SIZE = 8;
+        let ringBuffer = new Array(RING_BUFFER_SIZE).fill('');
+        let ringHead = 0;
+        let ringTail = 0;
+        let ringCount = 0;
+
+        function initRingBuffer() {
+            const viz = document.getElementById('ringBufferViz');
+            const centerX = 200;
+            const centerY = 200;
+            const radius = 150;
+
+            for (let i = 0; i < RING_BUFFER_SIZE; i++) {
+                const angle = (i * 2 * Math.PI / RING_BUFFER_SIZE) - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle) - 35;
+                const y = centerY + radius * Math.sin(angle) - 35;
+
+                const slot = document.createElement('div');
+                slot.className = 'buffer-slot';
+                slot.id = `ring-slot-${i}`;
+                slot.style.left = x + 'px';
+                slot.style.top = y + 'px';
+                slot.innerHTML = `<div>${i}</div>`;
+                viz.appendChild(slot);
+            }
+        }
+
+        function ringBufferWrite() {
+            const input = document.getElementById('ringBufferInput').value || 'A';
+            const char = input.charAt(0).toUpperCase();
+
+            if (ringCount >= RING_BUFFER_SIZE) {
+                alert('缓冲区已满！');
+                return;
+            }
+
+            ringBuffer[ringTail] = char;
+            ringTail = (ringTail + 1) % RING_BUFFER_SIZE;
+            ringCount++;
+            renderRingBuffer();
+        }
+
+        function ringBufferRead() {
+            if (ringCount === 0) {
+                alert('缓冲区为空！');
+                return;
+            }
+
+            ringBuffer[ringHead] = '';
+            ringHead = (ringHead + 1) % RING_BUFFER_SIZE;
+            ringCount--;
+            renderRingBuffer();
+        }
+
+        function ringBufferClear() {
+            ringBuffer.fill('');
+            ringHead = 0;
+            ringTail = 0;
+            ringCount = 0;
+            renderRingBuffer();
+        }
+
+        function renderRingBuffer() {
+            const status = document.getElementById('ringBufferStatus');
+
+            for (let i = 0; i < RING_BUFFER_SIZE; i++) {
+                const slot = document.getElementById(`ring-slot-${i}`);
+                slot.className = 'buffer-slot';
+
+                if (ringBuffer[i] !== '') {
+                    slot.classList.add('filled');
+                    slot.innerHTML = `<div>${ringBuffer[i]}</div>`;
+                } else {
+                    slot.innerHTML = `<div>${i}</div>`;
+                }
+
+                if (i === ringHead && ringCount > 0) {
+                    slot.classList.add('head');
+                    slot.style.boxShadow = '0 0 15px #28a745';
+                }
+                if (i === ringTail) {
+                    slot.classList.add('tail');
+                    slot.style.boxShadow = '0 0 15px #dc3545';
+                }
+            }
+
+            status.innerHTML = `已用: ${ringCount}/${RING_BUFFER_SIZE} | <span style="color: #28a745;">●</span> Head: ${ringHead} | <span style="color: #dc3545;">●</span> Tail: ${ringTail}`;
+        }
+
+        // ============= 栈实现 =============
+        let stack = [];
+
+        function stackPush() {
+            const value = parseInt(document.getElementById('stackInput').value) || 0;
+            stack.push(value);
+            renderStack();
+        }
+
+        function stackPop() {
+            if (stack.length > 0) {
+                stack.pop();
+                renderStack();
+            }
+        }
+
+        function stackClear() {
+            stack = [];
+            renderStack();
+        }
+
+        function renderStack() {
+            const viz = document.getElementById('stackViz');
+            const status = document.getElementById('stackStatus');
+
+            if (stack.length === 0) {
+                viz.innerHTML = '<div style="color: #999; text-align: center; width: 200px;">栈为空</div>';
+                status.textContent = '栈深度: 0 | 栈顶: -';
+                return;
+            }
+
+            let html = '';
+            stack.forEach((value, index) => {
+                html += `<div class="stack-item">${value}${index === stack.length - 1 ? ' ← TOP' : ''}</div>`;
+            });
+
+            viz.innerHTML = html;
+            status.textContent = `栈深度: ${stack.length} | 栈顶: ${stack[stack.length - 1]}`;
+        }
+
+        // ============= 堆内存管理实现 =============
+        const TOTAL_HEAP = 1024;
+        let heapBlocks = [{size: TOTAL_HEAP, allocated: false}];
+        let allocatedBlocks = [];
+
+        function heapAllocate() {
+            const size = parseInt(document.getElementById('heapSize').value) || 32;
+
+            // 查找足够大的空闲块
+            let blockIndex = -1;
+            for (let i = 0; i < heapBlocks.length; i++) {
+                if (!heapBlocks[i].allocated && heapBlocks[i].size >= size) {
+                    blockIndex = i;
+                    break;
+                }
+            }
+
+            if (blockIndex === -1) {
+                alert('内存不足！无法分配。');
+                return;
+            }
+
+            const block = heapBlocks[blockIndex];
+
+            if (block.size > size) {
+                // 分割块
+                heapBlocks.splice(blockIndex, 1,
+                    {size: size, allocated: true},
+                    {size: block.size - size, allocated: false}
+                );
+                allocatedBlocks.push({index: blockIndex, size: size});
+            } else {
+                block.allocated = true;
+                allocatedBlocks.push({index: blockIndex, size: size});
+            }
+
+            renderHeap();
+        }
+
+        function heapFree() {
+            if (allocatedBlocks.length === 0) {
+                alert('没有已分配的内存块！');
+                return;
+            }
+
+            const lastBlock = allocatedBlocks.pop();
+
+            // 找到对应的块并标记为未分配
+            let currentIndex = 0;
+            for (let i = 0; i < heapBlocks.length; i++) {
+                if (currentIndex === lastBlock.index && heapBlocks[i].allocated) {
+                    heapBlocks[i].allocated = false;
+                    break;
+                }
+                if (heapBlocks[i].allocated) currentIndex++;
+            }
+
+            // 合并相邻的空闲块
+            for (let i = 0; i < heapBlocks.length - 1; i++) {
+                if (!heapBlocks[i].allocated && !heapBlocks[i + 1].allocated) {
+                    heapBlocks[i].size += heapBlocks[i + 1].size;
+                    heapBlocks.splice(i + 1, 1);
+                    i--;
+                }
+            }
+
+            renderHeap();
+        }
+
+        function heapClear() {
+            heapBlocks = [{size: TOTAL_HEAP, allocated: false}];
+            allocatedBlocks = [];
+            renderHeap();
+        }
+
+        function renderHeap() {
+            const viz = document.getElementById('heapViz');
+            const status = document.getElementById('heapStatus');
+
+            let html = '<div style="display: flex; flex-wrap: wrap; gap: 5px;">';
+            let allocated = 0;
+            let fragments = 0;
+            let lastWasFree = false;
+
+            heapBlocks.forEach(block => {
+                const className = block.allocated ? 'allocated' : 'free';
+                const label = block.allocated ? `已分配: ${block.size}B` : `空闲: ${block.size}B`;
+                html += `<div class="memory-block ${className}">${label}</div>`;
+
+                if (block.allocated) {
+                    allocated += block.size;
+                    lastWasFree = false;
+                } else {
+                    if (lastWasFree) fragments++;
+                    lastWasFree = true;
+                }
+            });
+
+            html += '</div>';
+            viz.innerHTML = html;
+
+            const free = TOTAL_HEAP - allocated;
+            status.innerHTML = `总内存: ${TOTAL_HEAP} bytes | 已分配: ${allocated} bytes | 空闲: ${free} bytes | 碎片块: ${fragments}`;
+        }
+
+        // ============= 最小堆实现 =============
+        let minHeap = [];
+
+        function minHeapInsert() {
+            const value = parseInt(document.getElementById('heapTreeInput').value);
+            if (isNaN(value)) return;
+
+            minHeap.push(value);
+
+            // 上浮操作
+            let i = minHeap.length - 1;
+            while (i > 0) {
+                const parent = Math.floor((i - 1) / 2);
+                if (minHeap[i] < minHeap[parent]) {
+                    [minHeap[i], minHeap[parent]] = [minHeap[parent], minHeap[i]];
+                    i = parent;
+                } else {
+                    break;
+                }
+            }
+
+            renderMinHeap();
+        }
+
+        function minHeapExtract() {
+            if (minHeap.length === 0) {
+                alert('堆为空！');
+                return;
+            }
+
+            alert(`提取最小值: ${minHeap[0]}`);
+
+            minHeap[0] = minHeap[minHeap.length - 1];
+            minHeap.pop();
+
+            // 下沉操作
+            let i = 0;
+            while (true) {
+                const left = 2 * i + 1;
+                const right = 2 * i + 2;
+                let smallest = i;
+
+                if (left < minHeap.length && minHeap[left] < minHeap[smallest]) {
+                    smallest = left;
+                }
+                if (right < minHeap.length && minHeap[right] < minHeap[smallest]) {
+                    smallest = right;
+                }
+
+                if (smallest !== i) {
+                    [minHeap[i], minHeap[smallest]] = [minHeap[smallest], minHeap[i]];
+                    i = smallest;
+                } else {
+                    break;
+                }
+            }
+
+            renderMinHeap();
+        }
+
+        function minHeapClear() {
+            minHeap = [];
+            renderMinHeap();
+        }
+
+        function renderMinHeap() {
+            const viz = document.getElementById('heapTreeViz');
+            const status = document.getElementById('heapTreeStatus');
+
+            if (minHeap.length === 0) {
+                viz.innerHTML = '<div style="color: #999; text-align: center;">堆为空</div>';
+                status.textContent = '节点数: 0 | 最小值: -';
+                return;
+            }
+
+            let html = '';
+            let level = 0;
+            let nodesInLevel = 1;
+            let index = 0;
+
+            while (index < minHeap.length) {
+                html += '<div class="heap-level">';
+                for (let i = 0; i < nodesInLevel && index < minHeap.length; i++) {
+                    html += `<div class="heap-node">${minHeap[index]}</div>`;
+                    index++;
+                }
+                html += '</div>';
+                level++;
+                nodesInLevel *= 2;
+            }
+
+            viz.innerHTML = html;
+            status.textContent = `节点数: ${minHeap.length} | 最小值: ${minHeap[0]}`;
+        }
+
+        // 初始化
+        window.onload = function() {
+            initRingBuffer();
+            renderLinkedList();
+            renderQueue();
+            renderRingBuffer();
+            renderStack();
+            renderHeap();
+            renderMinHeap();
+        };
+    </script>
+</body>
+</html>

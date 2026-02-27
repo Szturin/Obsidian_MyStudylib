@@ -1,0 +1,31 @@
+# Obsidian 内部配置
+.obsidian/
+
+# Claude Code 工作目录
+.claude/
+
+# 大型项目目录（30GB+）
+CC-Tools-Coder/
+
+# 系统垃圾文件
+nul
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Office 临时文件
+~$*
+*.tmp
+
+# 二进制 / 大文件（按需放行）
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+*.zip
+*.rar
+*.7z
+*.exe
+
+# 数据库文件
+*.base
