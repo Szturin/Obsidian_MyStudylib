@@ -62,6 +62,7 @@ graph TD
 | 快速复盘 | `快速复盘/` | 9 md | 考研复试 7 大技术栈速查手册 | [链接](./快速复盘/CLAUDE.md) |
 | 个人简历 | `个人简历/` | 4 md + PDF/DOCX | 简历、面试指南、自荐信 | [链接](./个人简历/CLAUDE.md) |
 | 科研 | `科研/` | 4 md | 毕设：草书识别 (U-Net + ResNet + LLM) | [链接](./科研/CLAUDE.md) |
+| Linux开发/RDK_X5_Doc | `Linux开发/RDK_X5_Doc/` | 276 md | 地瓜机器人 RDK X5 官方文档 (BPU Bayes-e, 模型部署) | [链接](./Linux开发/RDK_X5_Doc/CLAUDE.md) |
 | 嵌入式硬件 | `嵌入式硬件/` | 3 md | 3D 打印、PCB 基础、打印参数 | -- |
 | 软件编程 | `软件编程/` | 3 md | CMake、Obsidian、Matlab | -- |
 | CC-Tools-Coder | `CC-Tools-Coder/` | 独立项目 | Tauri 桌面工具集 (已有自己的 CLAUDE.md) | [链接](./CC-Tools-Coder/CLAUDE.md) |
